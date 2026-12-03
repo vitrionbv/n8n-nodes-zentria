@@ -33,6 +33,15 @@ const mailboxSettings: ParamSpec[] = [
 	{ name: 'lookbackDays', displayName: 'Lookback Days', kind: 'number', default: 1, description: 'How many days back new mail is looked at, 1 to 365' },
 ];
 
+/** SMTP settings to send review requests from the mailbox, for create and update. */
+const mailboxSmtpSettings: ParamSpec[] = [
+	{ name: 'smtpHost', displayName: 'SMTP Host', kind: 'string', description: 'SMTP server to send review requests from this mailbox. Empty means the mailbox cannot send' },
+	{ name: 'smtpPort', displayName: 'SMTP Port', kind: 'number', default: 465 },
+	{ name: 'smtpEncryption', displayName: 'SMTP Encryption', kind: 'options', options: encryption, default: 'ssl', description: 'SSL for port 465, TLS (STARTTLS) for port 587' },
+	{ name: 'smtpUsername', displayName: 'SMTP Username', kind: 'string', description: 'Empty means the IMAP username' },
+	{ name: 'smtpPassword', displayName: 'SMTP Password', kind: 'string', secret: true, description: 'Write-only. Empty keeps the stored one; with none stored the IMAP password is used' },
+];
+
 /** The lead check and spam filter switches of a mailbox, for create and update. */
 const mailboxFilterSettings: ParamSpec[] = [
 	{
@@ -180,6 +189,7 @@ export const connectionResources: ResourceSpec[] = [
 					{ name: 'lookbackDays', displayName: 'Lookback Days', kind: 'number', required: true, default: 1 },
 					{ name: 'markAsRead', displayName: 'Mark As Read', kind: 'boolean' },
 					...mailboxFilterSettings,
+					...mailboxSmtpSettings,
 					{ name: 'isLive', displayName: 'Is Live', kind: 'boolean', default: true, description: 'Whether the mailbox is polled' },
 				],
 			},
@@ -280,6 +290,7 @@ export const connectionResources: ResourceSpec[] = [
 					{ name: 'password', kind: 'string', secret: true },
 					{ name: 'markAsRead', displayName: 'Mark As Read', kind: 'boolean' },
 					...mailboxFilterSettings,
+					...mailboxSmtpSettings,
 					{ name: 'isLive', displayName: 'Is Live', kind: 'boolean', description: 'Whether the mailbox is polled' },
 				],
 			},

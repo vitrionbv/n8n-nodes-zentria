@@ -38,6 +38,7 @@ const customerFields: ParamSpec[] = [
 	{ name: 'billingLocale', displayName: 'Billing Locale', kind: 'string', description: 'Invoice language, for example nl_NL' },
 	{ name: 'invoicingEnabled', displayName: 'Invoicing Enabled', kind: 'boolean', description: 'Whether the customer gets weekly invoices' },
 	{ name: 'weeklyDigestEnabled', displayName: 'Weekly Digest Enabled', kind: 'boolean', description: 'Whether the customer gets the weekly lead mail' },
+	{ name: 'referralsEnabled', displayName: 'Referrals Enabled', kind: 'boolean', description: 'Whether the customer sees the Aanbevelen (refer a business) tab in the portal' },
 	{ name: 'labels', kind: 'json', default: '', description: 'JSON list of labels, for example ["rankingpartner"]. Replaces the current labels' },
 	{ name: 'dedupePeerIds', displayName: 'Dedupe Peer IDs', kind: 'json', default: '', description: 'JSON list of customer ids that share a lead dedupe pool. Replaces the current list' },
 	{ name: 'crmAuthenticityNotes', displayName: 'CRM Authenticity Notes', kind: 'string' },

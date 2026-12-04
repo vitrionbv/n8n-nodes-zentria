@@ -1,7 +1,7 @@
 import type { OperationSpec, ParamSpec, ResourceSpec } from './engine';
 
 /**
- * Sales: deletes, nested notes and activities, pipelines and stages, forms and settings.
+ * Sales: deletes, nested notes and activities, calls (read only), pipelines and stages, forms and settings.
  * The hand-written deal, person, organization, form, pipeline and activity resources get extra
  * operations here (same `value`). Operations that the hand-written resources already have
  * (create, update, complete) keep their short forms. The "All Fields" variants below accept every
@@ -483,6 +483,36 @@ export const salesAdminResources: ResourceSpec[] = [
 				method: 'DELETE',
 				path: '/api/public/sales/notes/{id}',
 				params: [idParam('Note ID')],
+			}),
+		],
+	},
+	{
+		value: 'salesCall',
+		name: 'Sales Call',
+		module: 'sales_cms',
+		operations: [
+			op({
+				value: 'getAll',
+				name: 'Get Many',
+				action: 'List sales calls',
+				description: 'Calls on the sales line, newest first, with their summary (read only, Get returns the transcript), needs the sales:read scope',
+				method: 'GET',
+				path: '/api/public/sales/calls',
+				list: true,
+				params: [
+					{ name: 'dealId', displayName: 'Deal ID', kind: 'number', description: 'Only calls on this deal' },
+					{ name: 'personId', displayName: 'Person ID', kind: 'number', description: 'Only calls with this person' },
+					{ name: 'unlinked', displayName: 'Only Not Linked', kind: 'boolean', description: 'Whether to return only calls that are on no deal yet' },
+				],
+			}),
+			op({
+				value: 'get',
+				name: 'Get',
+				action: 'Get a sales call',
+				description: 'One call with its summary and transcript, needs the sales:read scope',
+				method: 'GET',
+				path: '/api/public/sales/calls/{id}',
+				params: [idParam('Sales Call ID')],
 			}),
 		],
 	},

@@ -294,6 +294,15 @@ export const customerAdminResources: ResourceSpec[] = [
 				params: [portalUserCustomer, portalUserId, { name: 'isActive', displayName: 'Active', kind: 'boolean', required: true }],
 			},
 			{
+				value: 'rename',
+				name: 'Rename',
+				action: 'Rename a portal user',
+				description: 'Changes the name of a portal user. The email address stays the same.',
+				method: 'PATCH',
+				path: '/api/public/customers/{customerId}/portal-users/{portalUserId}',
+				params: [portalUserCustomer, portalUserId, { name: 'name', kind: 'string', required: true }],
+			},
+			{
 				value: 'delete',
 				name: 'Delete',
 				action: 'Delete a portal user',

@@ -35,7 +35,7 @@ const mailboxSettings: ParamSpec[] = [
 
 /** SMTP settings to send review requests from the mailbox, for create and update. */
 const mailboxSmtpSettings: ParamSpec[] = [
-	{ name: 'smtpHost', displayName: 'SMTP Host', kind: 'string', description: 'SMTP server to send review requests from this mailbox. Empty means the mailbox cannot send' },
+	{ name: 'smtpHost', displayName: 'SMTP Host', kind: 'string', description: 'SMTP server to send review requests from this mailbox. Empty means the IMAP server is used (port 465, SSL)' },
 	{ name: 'smtpPort', displayName: 'SMTP Port', kind: 'number', default: 465 },
 	{ name: 'smtpEncryption', displayName: 'SMTP Encryption', kind: 'options', options: encryption, default: 'ssl', description: 'SSL for port 465, TLS (STARTTLS) for port 587' },
 	{ name: 'smtpUsername', displayName: 'SMTP Username', kind: 'string', description: 'Empty means the IMAP username' },

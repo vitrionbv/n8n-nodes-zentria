@@ -38,7 +38,14 @@ const activityParams: ParamSpec[] = [
 	{ name: 'type', displayName: 'Type', kind: 'options', required: true, options: ACTIVITY_TYPES, default: 'task' },
 	{ name: 'title', kind: 'string', required: true },
 	{ name: 'body', displayName: 'Description', kind: 'string' },
-	{ name: 'dueAt', displayName: 'Due At', kind: 'dateTime' },
+	{ name: 'dueAt', displayName: 'Due At', kind: 'dateTime', description: 'Date and time of the activity. For a task without a time use Due Date (No Time).' },
+	{
+		name: 'dueDate',
+		displayName: 'Due Date (No Time)',
+		kind: 'string',
+		description:
+			'YYYY-MM-DD for a task with only a date and no time, such as a check. It shows on that day and is not an appointment in the calendar. Leave Due At empty.',
+	},
 	{ name: 'assigneeUserId', displayName: 'Assignee User ID', kind: 'number', description: 'Team member who owns the activity' },
 ];
 
@@ -231,7 +238,13 @@ const activityOperations: OperationSpec[] = [
 			{ name: 'type', kind: 'options', options: ACTIVITY_TYPES, default: 'task' },
 			{ name: 'title', kind: 'string' },
 			{ name: 'body', displayName: 'Description', kind: 'string' },
-			{ name: 'dueAt', displayName: 'Due At', kind: 'dateTime' },
+			{ name: 'dueAt', displayName: 'Due At', kind: 'dateTime', description: 'Date and time. Wins over Due Date (No Time).' },
+			{
+				name: 'dueDate',
+				displayName: 'Due Date (No Time)',
+				kind: 'string',
+				description: 'YYYY-MM-DD: turns the activity into a task with only that date, without a time',
+			},
 			{ name: 'assigneeUserId', displayName: 'Assignee User ID', kind: 'number' },
 		],
 	}),

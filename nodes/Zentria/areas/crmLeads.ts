@@ -53,7 +53,7 @@ const leadFilters: ParamSpec[] = [
 		displayName: 'Needs Extra Check',
 		kind: 'boolean',
 		description:
-			'Whether to return only rejected leads that AI or the system rejected, that have a category and that nobody confirmed (on), or all other leads (off)',
+			'Whether to return only leads that AI or the system rejected, that nobody confirmed and that have a category, may be a duplicate or fit no category of the campaign package (on), or all other leads (off)',
 	},
 	{
 		name: 'workbenchQueue',

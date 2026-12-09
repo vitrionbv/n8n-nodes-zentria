@@ -1,3 +1,4 @@
+import { aiDecisionResources } from './aiDecisions';
 import { businessProfileAdminResources } from './businessProfileAdmin';
 import { campaignResources } from './campaigns';
 import { communiqateResources } from './communiqate';
@@ -44,6 +45,7 @@ function mergeResources(resources: ResourceSpec[]): ResourceSpec[] {
 }
 
 const ALL_RESOURCES: ResourceSpec[] = [
+	...aiDecisionResources,
 	...businessProfileAdminResources,
 	...campaignResources,
 	...communiqateResources,

@@ -13,6 +13,7 @@ const customerLocator: ParamSpec = {
 /** Fields of the customer form, shared by "Create (All Fields)" and "Update (All Fields)". */
 const customerFields: ParamSpec[] = [
 	{ name: 'email', kind: 'string', description: 'Email address of the customer' },
+	{ name: 'invoiceEmail', displayName: 'Invoice Email', kind: 'string', description: 'Invoices and payment reminders go only to this address when set, otherwise to Email' },
 	{ name: 'phone', kind: 'string' },
 	{ name: 'billingLine1', displayName: 'Billing Street', kind: 'string' },
 	{ name: 'billingCity', displayName: 'Billing City', kind: 'string' },

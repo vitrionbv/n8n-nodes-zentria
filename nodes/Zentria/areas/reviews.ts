@@ -19,6 +19,40 @@ const answerOptions = [
 	{ name: 'Not Helped', value: 'not_helped' },
 ];
 
+const statusOptions = [
+	{ name: 'Being Sent', value: 'scheduled' },
+	{ name: 'Complaint', value: 'complaint' },
+	{ name: 'Low Score Without Message', value: 'low_score' },
+	{ name: 'Not Sent', value: 'failed' },
+	{ name: 'Opened', value: 'opened' },
+	{ name: 'Sent', value: 'sent' },
+	{ name: 'Sent On to Google', value: 'google' },
+	{ name: 'Unsubscribed', value: 'unsubscribed' },
+];
+
+/** Filters of the overview over all customers (ZENTRIA-143). Dates filter on the moment the customer reported the job. */
+const overviewFilters: ParamSpec[] = [
+	{ name: 'from', displayName: 'Answered After', kind: 'dateTime', description: 'Answered on or after this time' },
+	{ name: 'to', displayName: 'Answered Before', kind: 'dateTime', description: 'Answered on or before this time' },
+	{ name: 'customerId', displayName: 'Customer ID', kind: 'number', description: 'Only this customer' },
+	{ name: 'campaignId', displayName: 'Campaign ID', kind: 'number', description: 'Only this campaign' },
+	{ name: 'answer', kind: 'options', options: answerOptions, default: 'helped' },
+	{ name: 'status', kind: 'options', options: statusOptions, default: 'google' },
+	{
+		name: 'outcome',
+		kind: 'options',
+		options: [
+			{ name: 'No Response (Sent, Nothing Done)', value: 'no_response' },
+			{ name: 'Not Helped', value: 'not_helped' },
+			{ name: 'Not Sent Yet or Failed', value: 'not_sent' },
+			{ name: 'Responded (No Google Review Found)', value: 'responded' },
+			{ name: 'Review Placed on Google', value: 'review_placed' },
+			{ name: 'Still Busy', value: 'still_busy' },
+		],
+		default: 'review_placed',
+	},
+];
+
 export const reviewResources: ResourceSpec[] = [
 	{
 		value: 'review',
@@ -49,6 +83,27 @@ export const reviewResources: ResourceSpec[] = [
 				params: [{ name: 'id', displayName: 'Review Request ID', kind: 'number', required: true }],
 			},
 			{
+				value: 'getAllRequests',
+				name: 'Get All Requests',
+				action: 'List the review requests of all customers',
+				description:
+					'Every request of the team, newest first: customer, campaign, end customer, channel, the time of every step, score, feedback, outcome and the Google review it led to (googleMatch certain or probable, googleReviewId). Scope reviews:read.',
+				method: 'GET',
+				path: '/api/public/review-requests',
+				list: true,
+				params: overviewFilters,
+			},
+			{
+				value: 'getCampaignTotals',
+				name: 'Get Campaign Totals',
+				action: 'Get the review request totals per campaign',
+				description:
+					'Per campaign: answered, sent, opened, rated, sent on to Google and placed on Google, plus the Google reviews on the listing since the first request and in as many days before. Scope reviews:read.',
+				method: 'GET',
+				path: '/api/public/review-requests/campaign-totals',
+				params: overviewFilters,
+			},
+			{
 				value: 'getCandidates',
 				name: 'Get Candidates',
 				action: 'List the requests waiting for the customer answer',
@@ -67,21 +122,7 @@ export const reviewResources: ResourceSpec[] = [
 				params: [
 					customerId,
 					{ name: 'answer', kind: 'options', options: answerOptions, default: 'helped' },
-					{
-						name: 'status',
-						kind: 'options',
-						options: [
-							{ name: 'Being Sent', value: 'scheduled' },
-							{ name: 'Complaint', value: 'complaint' },
-							{ name: 'Low Score Without Message', value: 'low_score' },
-							{ name: 'Not Sent', value: 'failed' },
-							{ name: 'Opened', value: 'opened' },
-							{ name: 'Sent', value: 'sent' },
-							{ name: 'Sent On to Google', value: 'google' },
-							{ name: 'Unsubscribed', value: 'unsubscribed' },
-						],
-						default: 'google',
-					},
+					{ name: 'status', kind: 'options', options: statusOptions, default: 'google' },
 				],
 			},
 			{

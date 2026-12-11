@@ -30,7 +30,7 @@ export const reviewResources: ResourceSpec[] = [
 				name: 'Answer Request',
 				action: 'Answer whether the customer helped a request',
 				description:
-					'Like the customer does in the portal. Helped sends the review request to the end customer (during the day, else at 08:00). Scope reviews:write.',
+					'Like the customer does in the portal. Helped queues the review request: it goes out Monday to Thursday at 19:15 (team time zone), with at most one reminder on Saturday at 10:00 when the link was not opened. Scope reviews:write.',
 				method: 'POST',
 				path: '/api/public/customers/{customerId}/review-requests',
 				params: [
@@ -61,7 +61,7 @@ export const reviewResources: ResourceSpec[] = [
 				value: 'getRequests',
 				name: 'Get Requests',
 				action: 'List the answered requests of a customer',
-				description: 'Newest first, with opened, score, Google or complaint. Scope reviews:read.',
+				description: 'Newest first, with opened, score, Google, complaint or unsubscribed. Scope reviews:read.',
 				method: 'GET',
 				path: '/api/public/customers/{customerId}/review-requests',
 				params: [
@@ -78,6 +78,7 @@ export const reviewResources: ResourceSpec[] = [
 							{ name: 'Opened', value: 'opened' },
 							{ name: 'Sent', value: 'sent' },
 							{ name: 'Sent On to Google', value: 'google' },
+							{ name: 'Unsubscribed', value: 'unsubscribed' },
 						],
 						default: 'google',
 					},
@@ -104,7 +105,7 @@ export const reviewResources: ResourceSpec[] = [
 					{ name: 'reviewsEnabled', displayName: 'Reviews Enabled', kind: 'boolean', description: 'Whether the customer sees the Reviews tab in the portal' },
 					{ name: 'emailEnabled', displayName: 'Email Enabled', kind: 'boolean', description: 'Whether the request goes out by email from the campaign mailbox' },
 					{ name: 'smsEnabled', displayName: 'SMS Enabled', kind: 'boolean', description: 'Whether the request goes out by SMS through the team Twilio number for reviews' },
-					{ name: 'reminderEnabled', displayName: 'Reminder Enabled', kind: 'boolean', description: 'Whether one reminder goes out after 3 days without a score' },
+					{ name: 'reminderEnabled', displayName: 'Reminder Enabled', kind: 'boolean', description: 'Whether one reminder goes out on the Saturday at 10:00 after the request when the link was not opened' },
 					{ name: 'lowScoreGoogleLink', displayName: 'Google Link for Low Scores', kind: 'boolean', description: 'Whether 1 to 3 stars also see a Google link below the complaint form' },
 					{
 						name: 'campaigns',

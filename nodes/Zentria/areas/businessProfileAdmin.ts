@@ -179,9 +179,9 @@ const businessProfile: ResourceSpec = {
 			str('body', 'New reply text.', true),
 		]),
 		op('deleteReply', 'Delete Posted Review Reply', 'Delete the reply Zentria posted on Google', 'DELETE', `${BASE}/reviews/{id}/reply`, 'Delete the reply that Zentria posted on Google (not a reply written on Google itself). Scope: business-profiles:write.', [idParam('Review ID')]),
-		op('bulkApproveReplies', 'Bulk Approve Review Replies', 'Approve many reply drafts', 'POST', `${BASE}/review-replies/bulk-approve`, 'Approve reply drafts and queue them for sending: give ids (up to 100), or Approve All with a location id. Scope: business-profiles:write.', [
+		op('bulkApproveReplies', 'Bulk Approve Review Replies', 'Approve many reply drafts', 'POST', `${BASE}/review-replies/bulk-approve`, 'Approve reply drafts and queue them for sending: give ids (up to 100), or Approve All with a location id. Approve All skips drafts for 1 to 3 stars, they belong to the customer. For only the drafts without any warning use Approve Safe Review Replies. Scope: business-profiles:write.', [
 			json('ids', 'JSON array of reply ids.', false, '[]'),
-			bool('approveAll', 'Approve all pending drafts of the location below.'),
+			bool('approveAll', 'Approve all pending 4 and 5 star drafts of the location below; 1 to 3 stars are skipped.'),
 			num('locationId', 'Location id for Approve All.'),
 		]),
 		op('approveSafeReplies', 'Approve Safe Review Replies', 'Approve only the safe reply drafts', 'POST', `${BASE}/review-replies/approve-safe`, 'Approve and send only safe drafts, at most 200 per run: written by AI or a template, 4 or 5 stars on a star rating set to automatic (4 and 5 when none is), without any warning (no flags such as complaint or criticism, no issues, confidence at least 0.8), verified location and no reply yet. Drafts made before the name and criticism checks are skipped until they are generated again. 1 to 3 star drafts are never sent. Run it first without Confirm Count: the error tells the number of safe drafts and why the others are skipped. Then run it with that number. Scope: business-profiles:write.', [

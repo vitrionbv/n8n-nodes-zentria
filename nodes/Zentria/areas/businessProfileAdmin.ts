@@ -184,6 +184,11 @@ const businessProfile: ResourceSpec = {
 			bool('approveAll', 'Approve all pending drafts of the location below.'),
 			num('locationId', 'Location id for Approve All.'),
 		]),
+		op('approveSafeReplies', 'Approve Safe Review Replies', 'Approve only the safe reply drafts', 'POST', `${BASE}/review-replies/approve-safe`, 'Approve and send only safe drafts, at most 200 per run: written by AI or a template, 4 or 5 stars on a star rating set to automatic (4 and 5 when none is), without any warning (no flags such as complaint or criticism, no issues, confidence at least 0.8), verified location and no reply yet. Drafts made before the name and criticism checks are skipped until they are generated again. 1 to 3 star drafts are never sent. Run it first without Confirm Count: the error tells the number of safe drafts and why the others are skipped. Then run it with that number. Scope: business-profiles:write.', [
+			num('confirmCount', 'The number of safe drafts you expect, from the answer of a run without it.'),
+			num('locationId', 'Only drafts of this location.'),
+			num('customerId', 'Only drafts of the locations of this customer.'),
+		]),
 		op('generateReplyDrafts', 'Generate Review Reply Drafts (AI)', 'Queue AI drafts for unanswered reviews', 'POST', `${BASE}/reviews/generate-drafts`, 'Queue AI drafts for all unanswered reviews without an open draft (at most 200). Confirm Count must equal the number of affected reviews. Scope: business-profiles:write.', [
 			num('confirmCount', 'The number of unanswered reviews without a draft that you expect.', true),
 			num('locationId', 'Only reviews of this location.'),

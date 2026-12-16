@@ -947,6 +947,14 @@ export class Zentria implements INodeType {
 						description:
 							'Whether to return only reviews dismissed without a reply (on) or only reviews that are not dismissed (off). Combine Answered off and Dismissed off for the reviews still to answer.',
 					},
+					{
+						displayName: 'For Customer',
+						name: 'forCustomer',
+						type: 'boolean',
+						default: true,
+						description:
+							'Whether to return the unanswered reviews that go to the customer, the For customer tab (on), or the unanswered reviews the team answers itself, the Unanswered tab (off). The reply settings decide per star rating which reviews go to the customer (by default 1 to 3 stars).',
+					},
 					{ displayName: 'Location ID', name: 'locationId', type: 'number', default: 0 },
 					{ displayName: 'Since', name: 'since', type: 'dateTime', default: '' },
 					{ displayName: 'Stars', name: 'stars', type: 'number', typeOptions: { minValue: 1, maxValue: 5 }, default: 5 },
@@ -1764,6 +1772,7 @@ async function runBusinessProfileOperation(
 			answered: 'answered',
 			dismissed: 'dismissed',
 			since: 'since',
+			forCustomer: 'for_customer',
 		});
 
 		return list(`${base}/reviews`, qs);

@@ -81,6 +81,7 @@ const genericProvider: ParamSpec = {
 	kind: 'options',
 	required: true,
 	options: [
+		{ name: 'Google Ads', value: 'google_ads' },
 		{ name: 'Google Analytics', value: 'google_analytics' },
 		{ name: 'Google Search Console', value: 'google_search_console' },
 		{ name: 'WordPress', value: 'wordpress' },
@@ -381,10 +382,10 @@ export const connectionResources: ResourceSpec[] = [
 				value: 'create',
 				name: 'Create',
 				action: 'Add a generic integration to a campaign',
-				description: 'WordPress, Google Search Console or Google Analytics; one per provider. Scope connections:write.',
+				description: 'WordPress, Google Search Console, Google Analytics or Google Ads; one per provider. With config.resourceId a Google slot is linked like on the campaign page and its import starts. Scope connections:write.',
 				method: 'POST',
 				path: '/api/public/campaigns/{campaignId}/integrations',
-				params: [campaignId, genericProvider, { name: 'config', kind: 'json', default: '{}', description: 'Settings of the integration' }],
+				params: [campaignId, genericProvider, { name: 'config', kind: 'json', default: '{}', description: 'Settings of the integration. For the Google providers: {"resourceId": "sc-domain:example.nl"} (Search Console site), the GA4 property ID or the Ads customer ID' }],
 			},
 			{
 				value: 'delete',
@@ -415,13 +416,57 @@ export const connectionResources: ResourceSpec[] = [
 				params: [campaignId],
 			},
 			{
+				value: 'linkGoogleMatches',
+				name: 'Link Google Matches',
+				action: 'Link the clear search console and GA4 matches',
+				description:
+					'Links every campaign whose Search Console site or GA4 property matches its website domain exactly once (status match). Doubtful cases and existing links are left alone. Run Match Google first. Scope connections:write.',
+				method: 'POST',
+				path: '/api/public/google-resource-matches/link',
+				params: [
+					{ name: 'kinds', kind: 'json', description: 'Kinds to link, for example ["search_console","analytics"]. Both when empty' },
+					{ name: 'campaignIds', displayName: 'Campaign IDs', kind: 'json', description: 'Only these campaigns, for example [12, 15]' },
+				],
+			},
+			{
+				value: 'matchGoogle',
+				name: 'Match Google (Dry Run)',
+				action: 'Match search console and GA4 to campaigns on their domain',
+				description:
+					'Dry run for every campaign with a website: which Search Console site and GA4 property fit the domain of the customer site. Status match, already_linked or doubt (reason no_domain, no_match, multiple_matches, shared_domain or no_reader). Saves nothing. Scope connections:read.',
+				method: 'GET',
+				path: '/api/public/google-resource-matches',
+				params: [
+					{
+						name: 'kind',
+						kind: 'options',
+						options: [
+							{ name: 'GA4', value: 'analytics' },
+							{ name: 'Search Console', value: 'search_console' },
+						],
+						description: 'Only one kind. Both when empty',
+					},
+					{
+						name: 'status',
+						kind: 'options',
+						options: [
+							{ name: 'Already Linked', value: 'already_linked' },
+							{ name: 'Doubt', value: 'doubt' },
+							{ name: 'Match', value: 'match' },
+						],
+						description: 'Only rows with this status',
+					},
+					{ name: 'campaignIds', displayName: 'Campaign IDs', kind: 'string', description: 'Comma-separated campaign IDs' },
+				],
+			},
+			{
 				value: 'update',
 				name: 'Update',
 				action: 'Update a generic integration',
 				description: 'The settings replace the old settings. Scope connections:write.',
 				method: 'PUT',
 				path: '/api/public/campaign-integrations/{id}',
-				params: [integrationId, genericProvider, { name: 'config', kind: 'json', default: '{}', description: 'Settings of the integration' }],
+				params: [integrationId, genericProvider, { name: 'config', kind: 'json', default: '{}', description: 'Settings of the integration. For the Google providers: {"resourceId": "sc-domain:example.nl"} (Search Console site), the GA4 property ID or the Ads customer ID' }],
 			},
 		],
 	},

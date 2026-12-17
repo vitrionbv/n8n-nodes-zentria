@@ -33,4 +33,8 @@ describe('matching search console and GA4 to campaigns', () => {
 			expect((provider.options as INodePropertyOptions[]).map((option) => option.value)).toContain('google_ads');
 		}
 	});
+
+	it('lists the google sites and properties', () => {
+		expect(operationsOf('googleResource').map((option) => option.value)).toEqual(expect.arrayContaining(['get', 'getAll']));
+	});
 });

@@ -57,6 +57,47 @@ export const statusResources: ResourceSpec[] = [
 				path: `${BASE}/campaigns/{id}/google-data`,
 				params: [campaignId, ...periodParams],
 			},
+			{
+				value: 'getSearchConsole',
+				name: 'Get Search Console',
+				action: 'Get the search console history of a campaign',
+				description:
+					'Clicks, impressions, CTR and position per page, keyword, keyword per page or day, with what Google leaves out as notListed. Scope business-profiles:read.',
+				method: 'GET',
+				path: `${BASE}/campaigns/{id}/search-console`,
+				params: [
+					campaignId,
+					{
+						name: 'by',
+						displayName: 'Group By',
+						kind: 'options',
+						options: [
+							{ name: 'Day', value: 'day' },
+							{ name: 'Keyword', value: 'query' },
+							{ name: 'Keyword per Page', value: 'page_query' },
+							{ name: 'Page', value: 'page' },
+						],
+						default: 'page',
+						description: 'What one row is',
+					},
+					{ name: 'page', displayName: 'Page Address', kind: 'string', description: 'Only this page: a path like /contact/ or a full address' },
+					{ name: 'query', displayName: 'Keyword Contains', kind: 'string', description: 'Only keywords that contain this text' },
+					...periodParams,
+					{
+						name: 'sort',
+						kind: 'options',
+						options: [
+							{ name: 'Clicks', value: 'clicks' },
+							{ name: 'Impressions', value: 'impressions' },
+							{ name: 'Position', value: 'position' },
+						],
+						default: 'clicks',
+						description: 'Order of the rows. Days are always in order.',
+					},
+					{ name: 'limit', kind: 'number', description: 'Rows per answer, 1 to 1000 (100 when empty)' },
+					{ name: 'offset', kind: 'number', description: 'Rows to skip' },
+				],
+			},
 		],
 	},
 	{

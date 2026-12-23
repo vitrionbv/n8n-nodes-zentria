@@ -111,6 +111,13 @@ const leadFilters: ParamSpec[] = [
 		kind: 'string',
 		description: 'Category key, unclassified or other',
 	},
+	{
+		name: 'pageUrl',
+		displayName: 'Page URL',
+		kind: 'string',
+		description: 'Address of the page the form was sent from, or none for leads without a known page',
+	},
+	{ name: 'utmSource', displayName: 'UTM Source', kind: 'string', description: 'Exact utm_source of the visit, or none' },
 	{ name: 'invoiced', kind: 'boolean', description: 'Whether the lead is on an invoice (on) or not (off)' },
 	{ name: 'lastSeenAt[after]', displayName: 'Last Seen After', kind: 'dateTime' },
 	{ name: 'lastSeenAt[before]', displayName: 'Last Seen Before', kind: 'dateTime' },

@@ -940,6 +940,13 @@ export class Zentria implements INodeType {
 				options: [
 					{ displayName: 'Answered', name: 'answered', type: 'boolean', default: false },
 					{
+						displayName: 'Before',
+						name: 'before',
+						type: 'dateTime',
+						default: '',
+						description: 'Only reviews created before this moment, for example to collect old reviews to dismiss',
+					},
+					{
 						displayName: 'Dismissed',
 						name: 'dismissed',
 						type: 'boolean',
@@ -1772,6 +1779,7 @@ async function runBusinessProfileOperation(
 			answered: 'answered',
 			dismissed: 'dismissed',
 			since: 'since',
+			before: 'before',
 			forCustomer: 'for_customer',
 		});
 

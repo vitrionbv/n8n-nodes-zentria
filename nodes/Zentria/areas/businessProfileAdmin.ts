@@ -189,9 +189,22 @@ const businessProfile: ResourceSpec = {
 			num('locationId', 'Only drafts of this location.'),
 			num('customerId', 'Only drafts of the locations of this customer.'),
 		]),
-		op('generateReplyDrafts', 'Generate Review Reply Drafts (AI)', 'Queue AI drafts for unanswered reviews', 'POST', `${BASE}/reviews/generate-drafts`, 'Queue AI drafts for all unanswered reviews without an open draft (at most 200). Confirm Count must equal the number of affected reviews. Scope: business-profiles:write.', [
+		op('generateReplyDrafts', 'Generate Review Reply Drafts (AI)', 'Queue AI drafts for unanswered reviews', 'POST', `${BASE}/reviews/generate-drafts`, 'Queue AI drafts for all unanswered reviews without an open draft (at most 200). Confirm Count must equal the number of affected reviews. Or fill IDs to queue drafts for exactly those reviews: an open AI draft is replaced, a draft somebody wrote, edited or approved is skipped. Scope: business-profiles:write.', [
 			num('confirmCount', 'The number of unanswered reviews without a draft that you expect.', true),
 			num('locationId', 'Only reviews of this location.'),
+			json('ids', 'JSON array of review ids (up to 200). When filled, Confirm Count and Location ID are ignored.', false, '[]'),
+		]),
+		op('bulkDismissReviews', 'Bulk Dismiss Reviews', 'Dismiss many reviews without replying', 'POST', `${BASE}/reviews/bulk-dismiss`, 'Take up to 200 unanswered reviews out of the queue without a reply. Nothing is sent to Google and open drafts are closed. Answered reviews are skipped. Undo with Bulk Restore Reviews. Scope: business-profiles:write.', [
+			json('ids', 'JSON array of review ids.', true, '[]'),
+		]),
+		op('bulkRestoreReviews', 'Bulk Restore Reviews', 'Put many dismissed reviews back in the queue', 'POST', `${BASE}/reviews/bulk-restore`, 'Put up to 200 dismissed reviews back in the queue. A draft the dismissal closed waits for approval again. Scope: business-profiles:write.', [
+			json('ids', 'JSON array of review ids.', true, '[]'),
+		]),
+		op('bulkRejectReplies', 'Bulk Reject Review Replies', 'Reject many reply drafts', 'POST', `${BASE}/review-replies/bulk-reject`, 'Reject up to 200 reply drafts. The reviews stay unanswered and nothing is sent to Google. Undo with Bulk Reopen Review Replies. Scope: business-profiles:write.', [
+			json('ids', 'JSON array of reply ids.', true, '[]'),
+		]),
+		op('bulkReopenReplies', 'Bulk Reopen Review Replies', 'Let many rejected drafts wait for approval again', 'POST', `${BASE}/review-replies/bulk-reopen`, 'Let up to 200 rejected reply drafts wait for approval again. Skipped when the review was answered, dismissed or changed, or has another open draft. Scope: business-profiles:write.', [
+			json('ids', 'JSON array of reply ids.', true, '[]'),
 		]),
 		op('decideChanges', 'Decide Changes (Bulk)', 'Decide many location changes', 'POST', `${BASE}/changes/bulk`, 'Accept, reject or dismiss up to 200 changes at once; changes that were already handled are skipped. Scope: business-profiles:write.', [
 			json('ids', 'JSON array of change ids.', true, '[]'),

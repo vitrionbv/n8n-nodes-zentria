@@ -55,7 +55,7 @@ export const campaignResources: ResourceSpec[] = [
 				value: 'archive',
 				name: 'Archive',
 				action: 'Archive a campaign',
-				description: 'Hide a campaign from lists and the dashboard; its leads stay. Automatic replies, post schedules and grids of linked Google profiles switch off; Detach Business Profiles also turns review sync off. Scope campaigns:write.',
+				description: 'Hide a campaign from lists and the dashboard; its leads stay. Automatic replies, post and photo schedules and grids of linked Google profiles switch off; Detach Business Profiles also turns review sync off. Scope campaigns:write.',
 				method: 'PATCH',
 				path: '/api/public/campaigns/{id}/archive',
 				params: [

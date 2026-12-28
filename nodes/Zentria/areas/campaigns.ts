@@ -189,7 +189,7 @@ export const campaignResources: ResourceSpec[] = [
 				value: 'restore',
 				name: 'Restore',
 				action: 'Restore an archived campaign',
-				description: 'Bring an archived campaign back. Scope campaigns:write.',
+				description: 'Bring an archived campaign back. Automatic replies, schedules and grids of its Google profiles stay off. Scope campaigns:write.',
 				method: 'PATCH',
 				path: '/api/public/campaigns/{id}/restore',
 				params: [campaignId],

@@ -988,6 +988,14 @@ export class Zentria implements INodeType {
 					},
 				],
 			},
+			{
+				displayName: 'Search',
+				name: 'bpPostSearch',
+				type: 'string',
+				default: '',
+				description: 'Search in the text and title of the post, the location title and the customer name',
+				displayOptions: { show: { resource: ['businessProfile'], operation: ['getPosts'] } },
+			},
 			...listParameters('bp', {
 				resource: ['businessProfile'],
 				operation: ['getLocations', 'getReviews', 'getReplies', 'getChanges', 'getPosts'],
@@ -1790,6 +1798,14 @@ async function runBusinessProfileOperation(
 		const filters = this.getNodeParameter('bpStatusFilters', index, {}) as IDataObject;
 		const qs = businessProfileQuery(filters, { locationId: 'location_id', status: 'status' });
 		const path = { getReplies: 'review-replies', getChanges: 'changes', getPosts: 'posts' }[operation];
+
+		if (operation === 'getPosts') {
+			const search = String(this.getNodeParameter('bpPostSearch', index, '')).trim();
+
+			if (search !== '') {
+				qs.q = search;
+			}
+		}
 
 		return list(`${base}/${path}`, qs);
 	}

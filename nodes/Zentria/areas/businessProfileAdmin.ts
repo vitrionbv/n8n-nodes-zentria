@@ -280,7 +280,7 @@ const businessProfileLocation: ResourceSpec = {
 			str('context', 'Business context.'),
 			json('replySettings', 'JSON with the own reply settings of the location (see Reply Profile).'),
 		]),
-		op('giveAutoReplyConsent', 'Give Auto-Reply Consent', 'Record consent for automatic replies', 'POST', `${BASE}/locations/{id}/auto-reply-consent`, 'Record the consent of the business owner for automatic replies. Scope: business-profiles-admin:write.', [
+		op('giveAutoReplyConsent', 'Give Auto-Reply Consent', 'Record consent for automatic replies', 'POST', `${BASE}/locations/{id}/auto-reply-consent`, 'Record the consent of the business owner for automatic replies. Refused when the location is not linked to an active customer. Scope: business-profiles-admin:write.', [
 			idParam('Location ID'),
 			str('name', 'Name of the person who agreed.', true),
 			bool('consent', 'The owner agreed. Must be on.', true),

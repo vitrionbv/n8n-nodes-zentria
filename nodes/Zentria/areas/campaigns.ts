@@ -55,7 +55,7 @@ export const campaignResources: ResourceSpec[] = [
 				value: 'archive',
 				name: 'Archive',
 				action: 'Archive a campaign',
-				description: 'Hide a campaign from lists and the dashboard; its leads stay. Linked Google profiles keep syncing unless Detach Business Profiles is on. Scope campaigns:write.',
+				description: 'Hide a campaign from lists and the dashboard; its leads stay. Automatic replies, post and photo schedules and grids of linked Google profiles switch off; Detach Business Profiles also turns review sync off. Scope campaigns:write.',
 				method: 'PATCH',
 				path: '/api/public/campaigns/{id}/archive',
 				params: [
@@ -66,7 +66,7 @@ export const campaignResources: ResourceSpec[] = [
 						kind: 'boolean',
 						default: false,
 						description:
-							'Whether to unlink the Google profiles of the campaign first: review sync off, consent for automatic replies withdrawn, campaign link removed. Needs the right to manage business profile accounts.',
+							'Whether to also unlink the Google profiles of the campaign: review sync off and campaign link removed. Needs the right to manage business profile accounts.',
 					},
 				],
 			},
@@ -189,7 +189,7 @@ export const campaignResources: ResourceSpec[] = [
 				value: 'restore',
 				name: 'Restore',
 				action: 'Restore an archived campaign',
-				description: 'Bring an archived campaign back. Scope campaigns:write.',
+				description: 'Bring an archived campaign back. Automatic replies, schedules and grids of its Google profiles stay off. Scope campaigns:write.',
 				method: 'PATCH',
 				path: '/api/public/campaigns/{id}/restore',
 				params: [campaignId],

@@ -343,6 +343,30 @@ export const crmLeadResources: ResourceSpec[] = [
 				params: [leadLocator, reason('Optional note')],
 			},
 			{
+				value: 'updateContact',
+				name: 'Update Contact',
+				action: 'Update the name and company of a CRM lead',
+				description:
+					'PUT /crm/leads/{ID}/contact: correct the name and company. A later call, form or mail does not change them any more. Scope crm:write.',
+				method: 'PUT',
+				path: '/api/public/crm/leads/{id}/contact',
+				params: [
+					leadLocator,
+					{
+						name: 'name',
+						kind: 'string',
+						allowEmpty: true,
+						description: 'Name of the applicant. Add it and leave it empty to clear the name',
+					},
+					{
+						name: 'companyName',
+						kind: 'string',
+						allowEmpty: true,
+						description: 'Company of the applicant. Add it and leave it empty to clear the company',
+					},
+				],
+			},
+			{
 				value: 'setLeadValue',
 				name: 'Set Lead Value',
 				action: 'Set the lead value category of a CRM lead',

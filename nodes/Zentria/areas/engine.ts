@@ -43,6 +43,8 @@ export interface ParamSpec {
 	required?: boolean;
 	/** Show an optional param at the top instead of under "Options". It is still only sent when filled. */
 	alwaysShow?: boolean;
+	/** Optional text that is also sent when it was added but left empty, so the user can clear the field. */
+	allowEmpty?: boolean;
 	/** Where the value goes. Default: path when the path has the placeholder, else query for GET and body for other methods. */
 	in?: 'path' | 'query' | 'body' | 'header';
 	/** Mask the value in the n8n UI (passwords, API keys). Write-only secrets must set this. */
@@ -474,7 +476,7 @@ function readValue(
 		}
 	}
 
-	if (!isRequired(spec, param)) {
+	if (!isRequired(spec, param) && !param.allowEmpty) {
 		if (raw === '' || (param.kind === 'number' && raw === 0)) {
 			return undefined;
 		}

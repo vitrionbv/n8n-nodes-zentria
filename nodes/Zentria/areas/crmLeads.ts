@@ -53,13 +53,14 @@ const leadFilters: ParamSpec[] = [
 		displayName: 'Needs Extra Check',
 		kind: 'boolean',
 		description:
-			'Whether to return only leads that AI or the system rejected, that nobody confirmed and that have a category, may be a duplicate or fit no category of the campaign package (on), or all other leads (off)',
+			'Whether to return only leads a person must check (on), or all other leads (off). These are open leads the AI was not sure about or that may be a duplicate, and unconfirmed automatic rejections with a category, a possible duplicate or no category that fits.',
 	},
 	{
 		name: 'workbenchQueue',
 		displayName: 'Werkbak Queue',
 		kind: 'options',
 		options: [
+			{ name: 'Extra Check (Open, AI Not Sure)', value: 'extra_check' },
 			{ name: 'Rejected by AI (Not Confirmed)', value: 'ai_rejected' },
 			{ name: 'Reclamations', value: 'reclamations' },
 		],
@@ -270,7 +271,7 @@ export const crmLeadResources: ResourceSpec[] = [
 				name: 'Get Werkbak',
 				action: 'Get the werkbak queues',
 				description:
-					'GET /crm/workbench: leads rejected by AI or the system, reclamations and open callbacks, with counts. Needs the view-workbench permission. Scope crm:read',
+					'GET /crm/workbench: leads rejected by AI or the system, open leads that need an extra check, reclamations and open callbacks, with counts. Needs the view-workbench permission. Scope crm:read',
 				method: 'GET',
 				path: '/api/public/crm/workbench',
 				params: [

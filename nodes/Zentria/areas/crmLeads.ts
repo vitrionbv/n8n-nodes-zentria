@@ -60,6 +60,7 @@ const leadFilters: ParamSpec[] = [
 		displayName: 'Werkbak Queue',
 		kind: 'options',
 		options: [
+			{ name: 'Check Price (Approved, After a Missed Call)', value: 'value_check' },
 			{ name: 'Extra Check (Open, AI Not Sure)', value: 'extra_check' },
 			{ name: 'Rejected by AI (Not Confirmed)', value: 'ai_rejected' },
 			{ name: 'Reclamations', value: 'reclamations' },
@@ -271,7 +272,7 @@ export const crmLeadResources: ResourceSpec[] = [
 				name: 'Get Werkbak',
 				action: 'Get the werkbak queues',
 				description:
-					'GET /crm/workbench: leads rejected by AI or the system, open leads that need an extra check, reclamations and open callbacks, with counts. Needs the view-workbench permission. Scope crm:read',
+					'GET /crm/workbench: leads rejected by AI or the system, open leads that need an extra check, approved leads whose price a person has to check, reclamations and open callbacks, with counts. Needs the view-workbench permission. Scope crm:read',
 				method: 'GET',
 				path: '/api/public/crm/workbench',
 				params: [
@@ -286,6 +287,16 @@ export const crmLeadResources: ResourceSpec[] = [
 				description: 'GET /crm/leads/{leadId}/review-events, newest first. Scope crm:read.',
 				method: 'GET',
 				path: '/api/public/crm/leads/{leadId}/review-events',
+				list: true,
+				params: [{ ...leadLocator, name: 'leadId' }],
+			},
+			{
+				value: 'getValueChanges',
+				name: 'Get Price History',
+				action: 'Get the price history of a CRM lead',
+				description: 'GET /crm/leads/{leadId}/value-changes, newest first: old and new category and cents, by whom, why and after which call. Scope crm:read.',
+				method: 'GET',
+				path: '/api/public/crm/leads/{leadId}/value-changes',
 				list: true,
 				params: [{ ...leadLocator, name: 'leadId' }],
 			},
@@ -382,6 +393,41 @@ export const crmLeadResources: ResourceSpec[] = [
 						kind: 'string',
 						required: true,
 						description: 'Key from CRM Lead Value Category Get Many, or other for a classified lead without a category',
+					},
+				],
+			},
+			{
+				value: 'decideValueCheck',
+				name: 'Decide Price Check',
+				action: 'Decide the price check of a CRM lead',
+				description:
+					'POST /crm/leads/{ID}/value-check: accept the proposed price or keep the current one. Needs the Manage lead values right, and Manage invoices on a sent invoice. Scope crm-values:write.',
+				method: 'POST',
+				path: '/api/public/crm/leads/{id}/value-check',
+				params: [
+					leadLocator,
+					{
+						name: 'decision',
+						kind: 'options',
+						required: true,
+						options: [
+							{ name: 'Accept the Proposal', value: 'accept' },
+							{ name: 'Keep the Current Price', value: 'keep' },
+						],
+					},
+					{
+						name: 'valueCheckId',
+						displayName: 'Value Check ID',
+						kind: 'number',
+						required: true,
+						description: 'The ID in valueCheck of the lead, so a newer proposal is never settled by accident',
+					},
+					{
+						name: 'settleOnNextInvoice',
+						displayName: 'Settle on Next Invoice',
+						kind: 'boolean',
+						description:
+							'Whether to confirm that the difference (settlementCents) goes on the next invoice of the customer. Required to accept when the invoice was already sent and the amount differs.',
 					},
 				],
 			},

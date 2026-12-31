@@ -212,6 +212,7 @@ export const ZENTRIA_EVENTS = [
 	{ name: 'CRM lead created', value: 'crm.lead.created' },
 	{ name: 'CRM lead approved', value: 'crm.lead.approved' },
 	{ name: 'CRM lead rejected', value: 'crm.lead.rejected' },
+	{ name: 'CRM lead value changed', value: 'crm.lead.value_changed' },
 	{ name: 'Campaign month closed', value: 'crm.campaign.month_closed' },
 	{ name: 'Invoice created', value: 'invoice.created' },
 	{ name: 'Invoice ready', value: 'invoice.ready' },

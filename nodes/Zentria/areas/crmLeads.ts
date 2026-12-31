@@ -423,11 +423,18 @@ export const crmLeadResources: ResourceSpec[] = [
 						description: 'The ID in valueCheck of the lead, so a newer proposal is never settled by accident',
 					},
 					{
-						name: 'settleOnNextInvoice',
-						displayName: 'Settle on Next Invoice',
-						kind: 'boolean',
+						name: 'proposedCents',
+						displayName: 'Proposed Cents',
+						kind: 'number',
 						description:
-							'Whether to confirm that the difference (settlementCents) goes on the next invoice of the customer. Required to accept when the invoice was already sent and the amount differs.',
+							'The proposedCents in valueCheck of the lead. Required to accept. When the price changed in the meantime nothing happens and the request fails.',
+					},
+					{
+						name: 'settlementCents',
+						displayName: 'Settlement Cents',
+						kind: 'number',
+						description:
+							'The settlementCents in valueCheck of the lead: what goes on the next invoice of the customer, negative for a credit. Required to accept when the invoice was already sent and the amount is not 0.',
 					},
 				],
 			},

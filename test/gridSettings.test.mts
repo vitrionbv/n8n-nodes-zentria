@@ -30,4 +30,17 @@ describe('grid settings of a location', () => {
 		expect(names).toContain('Keywords');
 		expect(names).not.toContain('Grid Size');
 	});
+
+	it('starts a grid run on the cheap queue unless Fast is picked', () => {
+		const flatten = (list: INodeProperties[]): INodeProperties[] =>
+			list.flatMap((property) => [property, ...flatten(((property.options ?? []) as INodeProperties[]).filter((option) => 'type' in option))]);
+		const shown = flatten(
+			properties.filter((property) =>
+				(property.displayOptions?.show?.operation as string[] | undefined)?.includes('startGridRun'),
+			),
+		);
+		const mode = shown.find((property) => property.displayName === 'Speed');
+
+		expect(mode?.default).toBe('standard');
+	});
 });

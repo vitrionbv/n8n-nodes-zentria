@@ -78,7 +78,7 @@ export const monthlyCheckResources: ResourceSpec[] = [
 				value: 'override',
 				name: 'Override Status',
 				action: 'Set the status of a monthly check by hand',
-				description: 'Set the status of a listing for the month by hand with a reason, or remove it. It does not change the Pipedrive task. Scope business-profiles-admin:write.',
+				description: 'Set the status of a listing for the month by hand with a reason, or remove it. Green before the task of the month is made means no task; a task already in Pipedrive does not change. Scope business-profiles-admin:write.',
 				method: 'PUT',
 				path: `${BASE}/business-profiles/monthly-checks/{id}/override`,
 				params: [

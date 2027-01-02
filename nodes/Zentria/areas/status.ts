@@ -226,7 +226,7 @@ export const statusResources: ResourceSpec[] = [
 				name: 'Set Grid',
 				action: 'Set the grid and keywords of a location',
 				description:
-					'Set the keywords to track (1 to 5) and the grid of a location, the same as saving the Grid tab in Zentria. Only filled fields change; Keywords replaces the whole list. A location without a grid starts from 7x7, 5 km, Google Search and monthly (on the 1st at 06:00), centred on the listing. Saving measures nothing, but a new or newly scheduled grid gets its first paid DataForSEO run within about 15 minutes. Scheduled runs always use the cheaper queue (Cheap, grid.scheduledMode standard), so there is nothing to choose; estimateScheduledUsd in the output is the price of one scheduled run, estimateUsd (Fast) and estimateStandardUsd are for Start Grid Run. Scope business-profiles-admin:write.',
+					'Set the keywords to track (1 to 5) and the grid of a location, the same as saving the Grid tab in Zentria. Only filled fields change; Keywords replaces the whole list. A location without a grid starts from 7x7, 5 km, Google Search and weekly, centred on the listing. Saving measures nothing, but a new or newly scheduled grid gets its first paid DataForSEO run within about 15 minutes. Scheduled runs always use the cheaper queue (Cheap, grid.scheduledMode standard), so there is nothing to choose; estimateScheduledUsd in the output is the price of one scheduled run, estimateUsd (Fast) and estimateStandardUsd are for Start Grid Run. Scope business-profiles-admin:write.',
 				method: 'PUT',
 				path: `${BASE}/business-profiles/locations/{locationId}/grid`,
 				params: [
@@ -275,7 +275,7 @@ export const statusResources: ResourceSpec[] = [
 							{ name: 'Weekly', value: 'weekly' },
 							{ name: 'Manual Only', value: 'manual' },
 						],
-						default: 'monthly',
+						default: 'weekly',
 					},
 					{ name: 'enabled', displayName: 'Measure on Schedule', kind: 'boolean', default: true },
 				],

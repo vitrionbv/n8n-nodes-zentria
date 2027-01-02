@@ -9,6 +9,7 @@ import { customerAdminResources } from './customerAdmin';
 import type { ResourceSpec } from './engine';
 import { invoiceResources } from './invoices';
 import { mailResources } from './mail';
+import { monthlyCheckResources } from './monthlyCheck';
 import { referralResources } from './referrals';
 import { reviewResources } from './reviews';
 import { salesAdminResources } from './salesAdmin';
@@ -55,6 +56,7 @@ const ALL_RESOURCES: ResourceSpec[] = [
 	...customerAdminResources,
 	...invoiceResources,
 	...mailResources,
+	...monthlyCheckResources,
 	...referralResources,
 	...reviewResources,
 	...salesAdminResources,

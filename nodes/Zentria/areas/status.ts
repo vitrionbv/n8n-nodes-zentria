@@ -180,7 +180,7 @@ export const statusResources: ResourceSpec[] = [
 				name: 'Start Grid Run',
 				action: 'Start a grid measurement',
 				description:
-					'Measure the grid now, one run per keyword, in Google Search on mobile (default, top 15, of which the top 3 is the local block) or Google Maps (top 100). Every point is a paid DataForSEO search within the team budget: Cheap (default, DataForSEO queue, a few minutes, about $0.0006 per point) or Fast (live, about 20 seconds, about $0.002 per point). A run started by hand never moves the next scheduled run. Search top 15 costs twice that, because DataForSEO bills Search per 10 places rounded up; Search top 10 costs the same as Maps. Refused when a run is still open or the budget would be exceeded. Scope business-profiles-admin:write.',
+					'Measure the grid now, one run per keyword, in Google Search on mobile (default, top 15, of which the top 3 is the local block) or Google Maps (top 100). Every point is a paid DataForSEO search within the team budget: Cheap (default, DataForSEO queue, a few minutes, about $0.0006 per point) or Fast (live, about 20 seconds, about $0.002 per point). A run started by hand does not move the next scheduled run, unless that slot is already due or the grid never measured. Search top 15 costs twice that, because DataForSEO bills Search per 10 places rounded up; Search top 10 costs the same as Maps. Refused when a run is still open or the budget would be exceeded. Scope business-profiles-admin:write.',
 				method: 'POST',
 				path: `${BASE}/business-profiles/locations/{locationId}/grid/run`,
 				params: [

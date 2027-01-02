@@ -180,7 +180,7 @@ export const statusResources: ResourceSpec[] = [
 				name: 'Start Grid Run',
 				action: 'Start a grid measurement',
 				description:
-					'Measure the grid now, one run per keyword, in Google Search on mobile (default, top 15, of which the top 3 is the local block) or Google Maps (top 100). Every point is a paid DataForSEO search within the team budget: Fast (live, about 20 seconds, about $0.002 per point) or Cheap (DataForSEO queue, a few minutes, about $0.0006 per point). Search top 15 costs twice that, because DataForSEO bills Search per 10 places rounded up; Search top 10 costs the same as Maps. Refused when a run is still open or the budget would be exceeded. Scope business-profiles-admin:write.',
+					'Measure the grid now, one run per keyword, in Google Search on mobile (default, top 15, of which the top 3 is the local block) or Google Maps (top 100). Every point is a paid DataForSEO search within the team budget: Cheap (default, DataForSEO queue, a few minutes, about $0.0006 per point) or Fast (live, about 20 seconds, about $0.002 per point). A run started by hand does not move the next scheduled run, unless that slot is already due or the grid never measured. Search top 15 costs twice that, because DataForSEO bills Search per 10 places rounded up; Search top 10 costs the same as Maps. Refused when a run is still open or the budget would be exceeded. Scope business-profiles-admin:write.',
 				method: 'POST',
 				path: `${BASE}/business-profiles/locations/{locationId}/grid/run`,
 				params: [
@@ -190,10 +190,10 @@ export const statusResources: ResourceSpec[] = [
 						displayName: 'Speed',
 						kind: 'options',
 						options: [
-							{ name: 'Fast (Live, About 20 Seconds)', value: 'live' },
 							{ name: 'Cheap (Queue, a Few Minutes)', value: 'standard' },
+							{ name: 'Fast (Live, About 20 Seconds)', value: 'live' },
 						],
-						default: 'live',
+						default: 'standard',
 						description: 'Fast costs about $0.002 per point, Cheap about $0.0006 per point',
 					},
 					{
@@ -226,7 +226,7 @@ export const statusResources: ResourceSpec[] = [
 				name: 'Set Grid',
 				action: 'Set the grid and keywords of a location',
 				description:
-					'Set the keywords to track (1 to 5) and the grid of a location, the same as saving the Grid tab in Zentria. Only filled fields change; Keywords replaces the whole list. A location without a grid starts from 7x7, 5 km, Google Search and monthly (on the 1st at 06:00), centred on the listing. Saving measures nothing, but a new or newly scheduled grid gets its first paid DataForSEO run within about 15 minutes. Scheduled runs always use the cheaper queue (Cheap, grid.scheduledMode standard), so there is nothing to choose; estimateScheduledUsd in the output is the price of one scheduled run, estimateUsd (Fast) and estimateStandardUsd are for Start Grid Run. Scope business-profiles-admin:write.',
+					'Set the keywords to track (1 to 5) and the grid of a location, the same as saving the Grid tab in Zentria. Only filled fields change; Keywords replaces the whole list. A location without a grid starts from 7x7, 5 km, Google Search and weekly, centred on the listing. Saving measures nothing, but a new or newly scheduled grid gets its first paid DataForSEO run within about 15 minutes. Scheduled runs always use the cheaper queue (Cheap, grid.scheduledMode standard), so there is nothing to choose; estimateScheduledUsd in the output is the price of one scheduled run, estimateUsd (Fast) and estimateStandardUsd are for Start Grid Run. Scope business-profiles-admin:write.',
 				method: 'PUT',
 				path: `${BASE}/business-profiles/locations/{locationId}/grid`,
 				params: [
@@ -275,7 +275,7 @@ export const statusResources: ResourceSpec[] = [
 							{ name: 'Weekly', value: 'weekly' },
 							{ name: 'Manual Only', value: 'manual' },
 						],
-						default: 'monthly',
+						default: 'weekly',
 					},
 					{ name: 'enabled', displayName: 'Measure on Schedule', kind: 'boolean', default: true },
 				],
@@ -309,7 +309,7 @@ export const statusResources: ResourceSpec[] = [
 				value: 'getAll',
 				name: 'Get Many',
 				action: 'List grid runs',
-				description: 'Grid measurements of the team, newest first, each with its source (search or maps). Scope business-profiles:read.',
+				description: 'Grid measurements of the team, newest first, each with its source (search or maps) and the previous run to compare with (empty after a change of the grid settings). Scope business-profiles:read.',
 				method: 'GET',
 				path: `${BASE}/business-profiles/grid-runs`,
 				list: true,
